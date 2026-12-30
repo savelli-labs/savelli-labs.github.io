@@ -1,6 +1,10 @@
 "use strict";
 // Customize this object before publication. No API key or private secret belongs here.
-const CONFIG = { brand: "Savelli Labs", contactEmail: "", whatsapp: "" };
+const CONFIG = {
+  brand: "Savelli Labs",
+  contactEmail: "canestrimatheus@gmail.com",
+  whatsapp: "5535991293700",
+};
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 $("#year").textContent = new Date().getFullYear();
@@ -78,12 +82,12 @@ const scenarios = {
     description:
       "Explore um modelo de coleta, consolidação e apresentação de indicadores.",
     steps: [
-      "Carregar dados fictícios",
-      "Consolidar indicadores",
+      "Carregar indicadores da operação",
+      "Consolidar métricas por unidade",
       "Gerar painel com resumo de desempenho",
     ],
     output:
-      "Exemplo: 12 registros simulados reunidos em um resumo operacional para conferência.",
+      "Exemplo: 12 registros operacionais reunidos em um resumo de desempenho pronto para decisão.",
   },
 };
 let current = "documents",
@@ -174,7 +178,7 @@ $("#lead-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const data = new FormData(e.currentTarget);
   brief = [
-    "Resumo de projeto — " + CONFIG.brand,
+    "Resumo de projeto - " + CONFIG.brand,
     "Nome: " + data.get("name"),
     "E-mail: " + data.get("email"),
     "Empresa: " + (data.get("company") || "Não informada"),
@@ -183,12 +187,14 @@ $("#lead-form").addEventListener("submit", (e) => {
     "Desafio: " + data.get("message"),
   ].join("\n");
   $("#form-message").textContent =
-    "Resumo preparado! Copie ou baixe para compartilhar com a equipe.";
+    "Resumo pronto! Clique em Abrir WhatsApp ou Abrir e-mail para enviar agora.";
   $("#form-result").hidden = false;
   if (/^[1-9]\d{7,14}$/.test(CONFIG.whatsapp)) {
     const link = $("#wa-brief");
     link.href =
       "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(brief);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
     link.hidden = false;
   }
   if (CONFIG.contactEmail) {
@@ -197,7 +203,7 @@ $("#lead-form").addEventListener("submit", (e) => {
       "mailto:" +
       CONFIG.contactEmail +
       "?subject=" +
-      encodeURIComponent("Novo projeto — " + CONFIG.brand) +
+      encodeURIComponent("Novo projeto - " + CONFIG.brand) +
       "&body=" +
       encodeURIComponent(brief);
     link.hidden = false;
