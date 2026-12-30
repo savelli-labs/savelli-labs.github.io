@@ -1,0 +1,240 @@
+.lab {
+  background: radial-gradient(ellipse at 15% 80%, #234347, var(--ink) 65%);
+  color: white;
+}
+.lab .section-head > p,
+.pitch p,
+.shortcuts {
+  color: #bfd2ca;
+}
+.section.lab h2 em {
+  color: var(--lime);
+}
+.lab .eyebrow:not(.dark) {
+  color: var(--lime);
+}
+.choices,
+.shortcuts,
+.item,
+.metric,
+.strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.shortcuts,
+.item,
+.metric,
+.strip {
+  justify-content: space-between;
+}
+.shortcuts {
+  margin-top: 26px;
+  font-size: 14px;
+}
+.shortcuts a:hover {
+  color: var(--lime);
+}
+.lab button,
+.tools button {
+  border-radius: 9px;
+  border: 1px solid #cdd9ca;
+  background: #f6f8f2;
+  color: var(--ink);
+  padding: 11px 15px;
+  font-size: 14px;
+  font-weight: bold;
+}
+.lab button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#products button {
+  background: #20383a;
+  color: white;
+  border-color: #486361;
+  flex: 1;
+}
+#products button[aria-pressed="true"],
+.workspace button:not(:disabled):hover,
+.tools button:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+:is(.tools, .workspace) button[aria-pressed="true"],
+#approve,
+#route,
+.workspace form button {
+  background: var(--ink);
+  color: var(--lime);
+}
+.studio,
+.duo,
+.inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 6vw, 90px);
+  align-items: center;
+}
+.studio {
+  margin-top: 20px;
+  border: 1px solid #486361;
+  padding: clamp(18px, 3vw, 44px);
+  border-radius: 22px;
+  background: #20383a;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+.pitch h3,
+.sheet h3,
+#chart h3 {
+  font-size: clamp(24px, 2.6vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.pitch .btn {
+  margin-top: 14px;
+}
+.sheet,
+.workspace {
+  background: white;
+  color: var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 16px 48px #101d2312;
+  padding: clamp(18px, 2.5vw, 32px);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.sheet {
+  border: 1px solid var(--line);
+}
+.sheet p:not(.eyebrow),
+.tools h2 + p {
+  color: var(--muted);
+  margin: 20px 0;
+}
+.strip {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+.item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+#switches label {
+  justify-content: start;
+  flex-wrap: nowrap;
+  cursor: pointer;
+}
+.item input {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  accent-color: #395d38;
+  vertical-align: middle;
+}
+.workspace small,
+.sheet small {
+  display: block;
+  color: #395d38;
+  font-weight: 600;
+  margin-top: 10px;
+}
+.workspace :is(input:not([type="checkbox"]), select),
+.inputs input {
+  padding: 10px;
+  border: 1px solid #b4c5ba;
+  background: white;
+  color: var(--ink);
+  border-radius: 8px;
+  font-size: 16px;
+  max-width: 100%;
+}
+.workspace form input,
+.inputs input {
+  display: block;
+  width: 100%;
+  margin: 6px 0 12px;
+}
+.inputs {
+  gap: 12px 18px;
+  margin-top: 28px;
+  font-size: 14px;
+  align-items: end;
+}
+.inputs label:last-child {
+  grid-column: 1/-1;
+}
+.inputs input[type="range"] {
+  padding: 0;
+  accent-color: var(--lime);
+}
+.metric {
+  margin: 18px 0 6px;
+  font-size: 14px;
+}
+.track {
+  height: 12px;
+  border-radius: 20px;
+  background: #e9efdf;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: #53773c;
+  border-radius: inherit;
+}
+.track:nth-of-type(4) i {
+  background: #28484a;
+}
+#context {
+  color: #395d38;
+}
+@media (max-width: 900px) {
+  .studio,
+  .duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio {
+    gap: 24px;
+  }
+}
+@media (max-width: 520px) {
+  .inputs {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .lab button,
+  .tools button {
+    padding: 11px;
+    font-size: 13px;
+  }
+  .workspace {
+    padding: 14px;
+  }
+  .lab .btn,
+  .tools .btn {
+    white-space: normal;
+  }
+  .lab h2,
+  .tools h2 {
+    font-size: 34px;
+  }
+  .pitch h3 {
+    font-size: 28px;
+  }
+}
+.footer-links {
+  flex-wrap: wrap;
+}
+body:has(#portfolio[hidden])
+  #navlinks
+  :is([href="#portfolio"], [href="#economia"], [href="#segmentos"]) {
+  display: none;
+}
